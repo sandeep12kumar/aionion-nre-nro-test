@@ -5,10 +5,10 @@ fixed sample application (read-only). No database, emails, OTPs, payments or e-s
 The video IPV call is real (browser to browser via PeerJS), and the PDFs come from the test Lambda.
 
 ```
-rm-portal/       Relationship Manager's portal   -> Amplify app 1
-client-portal/   client's portal (base /nri/)    -> Amplify app 2
+rm-portal/       Relationship Manager's portal   -> https://<app>/
+client-portal/   client's portal               -> https://<app>/nri/
 server/demo/     the sample application + images both portals display (data only)
-amplify.yml      Amplify build settings for both apps (monorepo)
+amplify.yml      builds both into ONE Amplify app (not a monorepo app)
 ```
 
 Edit `server/demo/demoApplication.json` to change what testers see (keep it in step with the test
@@ -23,10 +23,14 @@ cd client-portal && npm install && npm run dev   # http://localhost:5174/nri/
 
 Both expect the test API on http://localhost:5077/api (`.env`), or set `VITE_API_BASE_URL`.
 
-## Build settings (Amplify environment variables)
+## Amplify (one app for both portals)
 
-| App | Variable | Value |
+Connect the repo as a normal app (do not tick "monorepo"). Environment variable:
+`VITE_API_BASE_URL` = test Lambda URL + `/api`. Rewrites and redirects, in this order:
+
+| Source | Target | Type |
 |---|---|---|
-| both | `VITE_API_BASE_URL` | test Lambda URL + `/api` |
-| rm-portal | `VITE_CLIENT_PORTAL_URL` | client portal address including `/nri` |
-| both (optional) | `VITE_PEERJS_HOST` / `_PORT` / `_PATH` / `_KEY`, `VITE_ICE_SERVERS` | own PeerJS server / TURN |
+| `</^/nri/[^.]*$/>` | `/nri/index.html` | 200 (Rewrite) |
+| `</^[^.]+$/>` | `/index.html` | 200 (Rewrite) |
+
+Optional: `VITE_PEERJS_HOST` / `_PORT` / `_PATH` / `_KEY`, `VITE_ICE_SERVERS` (own PeerJS server / TURN).

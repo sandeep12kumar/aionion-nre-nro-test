@@ -1,41 +1,26 @@
-# AWS Amplify build settings for the two portals in this repo.
-# Connect the repo twice in Amplify (tick "My app is a monorepo"):
-#   app 1 -> monorepo root directory: client-portal
-#   app 2 -> monorepo root directory: rm-portal
+# AWS Amplify build settings -- ONE Amplify app serves both portals:
+#   https://<app>/       rm-portal
+#   https://<app>/nri/   client-portal (built for the /nri/ base path)
+# Connect the repo as a normal app (do NOT tick "My app is a monorepo").
+# Environment variable: VITE_API_BASE_URL = <test Lambda URL>/api
+# (the RM portal links to the client portal on the same domain by itself).
 version: 1
-applications:
-  # client-portal is built for the /nri/ base path: publish it inside an nri/
-  # folder so https://<app>/nri/... finds its files
-  - appRoot: client-portal
-    frontend:
-      phases:
-        preBuild:
-          commands:
-            - npm ci
-        build:
-          commands:
-            - npm run build
-            - rm -rf site && mkdir -p site/nri && cp -r dist/. site/nri/
-      artifacts:
-        baseDirectory: site
-        files:
-          - "**/*"
-      cache:
-        paths:
-          - node_modules/**/*
-  - appRoot: rm-portal
-    frontend:
-      phases:
-        preBuild:
-          commands:
-            - npm ci
-        build:
-          commands:
-            - npm run build
-      artifacts:
-        baseDirectory: dist
-        files:
-          - "**/*"
-      cache:
-        paths:
-          - node_modules/**/*
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - cd rm-portal && npm ci && cd ..
+        - cd client-portal && npm ci && cd ..
+    build:
+      commands:
+        - cd rm-portal && npm run build && cd ..
+        - cd client-portal && npm run build && cd ..
+        - rm -rf site && cp -r rm-portal/dist site && mkdir -p site/nri && cp -r client-portal/dist/. site/nri/
+  artifacts:
+    baseDirectory: site
+    files:
+      - "**/*"
+  cache:
+    paths:
+      - rm-portal/node_modules/**/*
+      - client-portal/node_modules/**/*
