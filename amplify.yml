@@ -4,6 +4,8 @@
 #   app 2 -> monorepo root directory: rm-portal
 version: 1
 applications:
+  # client-portal is built for the /nri/ base path: publish it inside an nri/
+  # folder so https://<app>/nri/... finds its files
   - appRoot: client-portal
     frontend:
       phases:
@@ -13,8 +15,9 @@ applications:
         build:
           commands:
             - npm run build
+            - rm -rf site && mkdir -p site/nri && cp -r dist/. site/nri/
       artifacts:
-        baseDirectory: dist
+        baseDirectory: site
         files:
           - "**/*"
       cache:
