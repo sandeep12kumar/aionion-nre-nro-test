@@ -1,0 +1,218 @@
+{
+  "_comment": "TEST MODE sample application. Every screen in rm-portal and client-portal shows these values (read-only), and the Lambda fills the account opening PDF and the IPV report from them. Fictional data -- edit here to change what the testers see.",
+  "rm": {
+    "email": "RM.TEST@AIONIONCAPITAL.COM",
+    "loginOtp": "246810"
+  },
+  "client": {
+    "email": "RAHUL.SHARMA.TEST@EXAMPLE.COM",
+    "emailOtp": "135790",
+    "clientCode": "NRI00123",
+    "boid": "1210080000012345",
+    "applicationNumber": "000123"
+  },
+  "identity": {
+    "pan": "ABCPS1234K",
+    "dob": "1988-04-15",
+    "panCardFile": "PAN_ABCPS1234K.jpg",
+    "itr": {
+      "fullName": "RAHUL KUMAR SHARMA",
+      "category": "Individual",
+      "aadhaarSeedingStatus": "LINKED"
+    },
+    "aadhaar": {
+      "name": "RAHUL KUMAR SHARMA",
+      "dateOfBirth": "1988-04-15",
+      "gender": "Male",
+      "maskedNumber": "XXXX-XXXX-4321",
+      "careOf": "S/O: SURESH KUMAR SHARMA",
+      "house": "12",
+      "street": "LAKE VIEW ROAD",
+      "landmark": "NEAR NATESAN PARK",
+      "locality": "T NAGAR",
+      "villageTownCity": "CHENNAI",
+      "postOffice": "T NAGAR",
+      "subDistrict": "MAMBALAM",
+      "district": "CHENNAI",
+      "state": "Tamil Nadu",
+      "pincode": "600017",
+      "country": "India",
+      "mobile": "9876543210",
+      "generatedAt": "2026-11-28",
+      "email": "RAHUL.SHARMA.TEST@EXAMPLE.COM"
+    }
+  },
+  "bank": {
+    "NRE": {
+      "accountNumber": "50100123456789",
+      "ifscCode": "HDFC0000001",
+      "accountType": "NRE Savings",
+      "bankName": "HDFC BANK",
+      "branchName": "SAMPLE BRANCH, LOWER PAREL",
+      "branchAddress": "SAMPLE BRANCH, LOWER PAREL, MUMBAI - 400013",
+      "micrCode": "400240002",
+      "accountHolderName": "RAHUL KUMAR SHARMA",
+      "latestTransactionDate": "2026-11-20",
+      "pis": {
+        "accountNumber": "50100987654321",
+        "ifscCode": "HDFC0000001",
+        "accountHolderName": "RAHUL KUMAR SHARMA",
+        "accountType": "NRE PIS Savings",
+        "bankName": "HDFC BANK",
+        "branchName": "SAMPLE BRANCH, LOWER PAREL",
+        "city": "MUMBAI",
+        "latestTransactionDate": "2026-11-18"
+      },
+      "documents": [
+        { "type": "nre_bank_statement", "title": "NRE Account Statement", "subtitle": "Statement of the account entered above (image or PDF), with transactions from the last 6 months", "file": "NRE_statement_ABCPS1234K.pdf", "details": "statement" },
+        { "type": "nre_pis_statement", "title": "PIS account statement", "subtitle": "Statement of the PIS account (image or PDF), with transactions from the last 6 months", "file": "PIS_statement_ABCPS1234K.pdf", "details": "pis" },
+        { "type": "nre_pis_permission_letter", "title": "PIS permission letter", "subtitle": "The bank's Portfolio Investment Scheme permission letter (image or PDF)", "file": "PIS_letter_ABCPS1234K.pdf" }
+      ]
+    },
+    "NRO": {
+      "accountNumber": "917010012345678",
+      "ifscCode": "UTIB0000001",
+      "accountType": "NRO Savings",
+      "bankName": "AXIS BANK",
+      "branchName": "SAMPLE BRANCH, FORT",
+      "branchAddress": "SAMPLE BRANCH, FORT, MUMBAI - 400001",
+      "micrCode": "400211002",
+      "accountHolderName": "RAHUL KUMAR SHARMA",
+      "latestTransactionDate": "2026-11-21",
+      "pis": {
+        "accountNumber": "917010098765432",
+        "ifscCode": "UTIB0000001",
+        "accountHolderName": "RAHUL KUMAR SHARMA",
+        "accountType": "NRO PIS Savings",
+        "bankName": "AXIS BANK",
+        "branchName": "SAMPLE BRANCH, FORT",
+        "city": "MUMBAI",
+        "latestTransactionDate": "2026-11-19"
+      },
+      "documents": [
+        { "type": "nro_bank_proof", "title": "NRO bank statement", "subtitle": "Cancelled cheque, or statement of the account entered above (image or PDF) with transactions from the last 6 months", "file": "NRO_statement_ABCPS1234K.pdf", "details": "statement" },
+        { "type": "nro_pis_statement", "title": "PIS account statement (optional)", "subtitle": "Statement of the PIS account (image or PDF), with transactions from the last 6 months", "file": "PIS_statement_ABCPS1234K.pdf", "details": "pis", "optional": true },
+        { "type": "nro_pis_permission_letter", "title": "PIS permission letter (optional)", "subtitle": "The bank's Portfolio Investment Scheme permission letter (image or PDF)", "file": "PIS_letter_ABCPS1234K.pdf", "optional": true }
+      ]
+    }
+  },
+  "addressProofs": {
+    "local": {
+      "file": "Passport_address_ABCPS1234K.pdf",
+      "documentLabel": "Passport",
+      "documentNumber": "Z1234567",
+      "expiryDate": "2032-06-30",
+      "name": "RAHUL KUMAR SHARMA",
+      "address": {
+        "address1": "12, LAKE VIEW ROAD",
+        "address2": "T NAGAR",
+        "address3": "",
+        "landmark": "NEAR NATESAN PARK",
+        "city": "CHENNAI",
+        "district": "CHENNAI",
+        "pincode": "600017",
+        "state": "Tamil Nadu",
+        "country": "India"
+      }
+    },
+    "foreign": {
+      "file": "UAE_driving_licence_ABCPS1234K.jpg",
+      "documentLabel": "Driving licence",
+      "documentNumber": "DL-7654321",
+      "expiryDate": "2029-03-31",
+      "name": "RAHUL KUMAR SHARMA",
+      "address": {
+        "address1": "APARTMENT 1204, MARINA HEIGHTS",
+        "address2": "DUBAI MARINA",
+        "address3": "",
+        "landmark": "",
+        "city": "DUBAI",
+        "district": "",
+        "pincode": "",
+        "state": "DUBAI",
+        "country": "United Arab Emirates"
+      }
+    },
+    "passportFile": "Passport_ABCPS1234K.pdf"
+  },
+  "personal": {
+    "fullName": "RAHUL KUMAR SHARMA",
+    "fatherSpouseName": "SURESH KUMAR SHARMA",
+    "motherName": "MEENA SHARMA",
+    "gender": "Male",
+    "maritalStatus": "Married",
+    "occupation": "Private Sector",
+    "countryOfBirth": "India",
+    "citizenship": "India",
+    "countryOfResidence": "United Arab Emirates",
+    "taxIdentificationNumber": "78412345678",
+    "phoneCountryCode": "+971 UAE",
+    "phoneNumber": "501234567",
+    "email": "RAHUL.SHARMA.TEST@EXAMPLE.COM",
+    "annualIncome": "Ten To TwentyFive Lakhs",
+    "netWorth": "Above TwentyFive Lakhs",
+    "tradingExperience": "2-5 years"
+  },
+  "standingInstructions": {
+    "depositoryCredit": "Yes",
+    "pledgeInstructions": "Yes",
+    "accountStatementRequirement": "Monthly",
+    "electronicTransactionStatement": "Yes",
+    "shareEmailWithRta": "Yes",
+    "annualReport": "Electronic",
+    "dividendInterestEcs": "Yes",
+    "contractNote": "Electronic",
+    "trustFacility": "No",
+    "disAtAccountOpening": "No"
+  },
+  "nominees": [
+    {
+      "nomineeName": "PRIYA SHARMA",
+      "dob": "1990-09-02",
+      "relation": "Spouse",
+      "allocationPercentage": "60",
+      "mobile": "9876501234",
+      "email": "PRIYA.SHARMA.TEST@EXAMPLE.COM",
+      "idProofType": "PAN",
+      "idProofNumber": "BCDPS5678L"
+    },
+    {
+      "nomineeName": "AARAV SHARMA",
+      "dob": "2016-01-20",
+      "relation": "Son",
+      "allocationPercentage": "40",
+      "mobile": "9876505678",
+      "email": "PRIYA.SHARMA.TEST@EXAMPLE.COM",
+      "idProofType": "Aadhaar",
+      "idProofNumber": "123412345678",
+      "guardianRelation": "Mother",
+      "guardianName": "PRIYA SHARMA",
+      "guardianMobile": "9876501234",
+      "guardianDob": "1990-09-02",
+      "guardianAddress": "12, LAKE VIEW ROAD, T NAGAR, CHENNAI - 600017"
+    }
+  ],
+  "scheme": {
+    "key": "lifeTime",
+    "label": "Life Time Advantage",
+    "note": "(No AMC)",
+    "baseAmount": 2499,
+    "gstAmount": 449.82,
+    "totalAmount": 2948.82
+  },
+  "payment": {
+    "paymentId": "pay_TEST0000000001",
+    "method": "upi"
+  },
+  "signatureFile": "Signature_ABCPS1234K.png",
+  "ipv": {
+    "passport": { "number": "Z1234567", "name": "RAHUL KUMAR SHARMA", "date": "2032-06-30" },
+    "pan": { "number": "ABCPS1234K", "name": "RAHUL KUMAR SHARMA", "date": "1988-04-15" }
+  },
+  "testLocation": {
+    "latitude": 25.0805,
+    "longitude": 55.1403,
+    "accuracy": 25,
+    "place": "Dubai Marina, Dubai, United Arab Emirates (test location)"
+  }
+}
