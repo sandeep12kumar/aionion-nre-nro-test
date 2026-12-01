@@ -30,7 +30,7 @@ Connect the repo as a normal app (do not tick "monorepo"). Environment variable:
 
 | Source | Target | Type |
 |---|---|---|
-| `</^/nri/[^.]*$/>` | `/nri/index.html` | 200 (Rewrite) |
+| `</^\/nri\/[^.]*$/>` | `/nri/index.html` | 200 (Rewrite) |
 | `</^[^.]+$/>` | `/index.html` | 200 (Rewrite) |
 
 Optional: `VITE_PEERJS_HOST` / `_PORT` / `_PATH` / `_KEY`, `VITE_ICE_SERVERS` (own PeerJS server / TURN).
