@@ -30,6 +30,18 @@ export function saveBlob(blob, fileName) {
   setTimeout(() => URL.revokeObjectURL(url), 60000);
 }
 
+// Only save real PDFs: if the API address is wrong, the website itself answers with its
+// index.html page, which would otherwise be saved as a broken ".pdf".
+const NOT_PDF = "The test API sent back a web page instead of a PDF. Reload this page (Ctrl+Shift+R) and try again. If it keeps happening, check VITE_API_BASE_URL in Amplify and redeploy.";
+async function savePdf(blob, fileName) {
+  if ((await blob.slice(0, 5).text()) !== "%PDF-") {
+    const err = new Error(NOT_PDF);
+    err.notPdf = true;
+    throw err;
+  }
+  saveBlob(blob, fileName);
+}
+
 // The account opening PDF, filled by the test Lambda from the sample application.
 export async function downloadApplicationPdf({ accountType, hasAadhaar }) {
   try {
@@ -37,8 +49,9 @@ export async function downloadApplicationPdf({ accountType, hasAadhaar }) {
       params: { accountType, aadhaar: hasAadhaar ? "yes" : "no" },
       responseType: "blob",
     });
-    saveBlob(data, `TEST_${accountType}_${DEMO.identity.pan}.pdf`);
+    await savePdf(data, `TEST_${accountType}_${DEMO.identity.pan}.pdf`);
   } catch (err) {
+    if (err.notPdf) throw err;
     if (!api.defaults.baseURL) throw new Error("The test API address (VITE_API_BASE_URL) isn't set for this build.");
     throw new Error(err.response ? "The application PDF couldn't be generated." : "Couldn't reach the test API. Check your connection and try again.");
   }

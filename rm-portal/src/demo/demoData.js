@@ -42,7 +42,20 @@ export function saveBlob(blob, fileName) {
   setTimeout(() => URL.revokeObjectURL(url), 60000);
 }
 
+// Only save real PDFs: if the API address is wrong, the website itself answers with its
+// index.html page, which would otherwise be saved as a broken ".pdf".
+const NOT_PDF = "The test API sent back a web page instead of a PDF. Reload this page (Ctrl+Shift+R) and try again. If it keeps happening, check VITE_API_BASE_URL in Amplify and redeploy.";
+async function savePdf(blob, fileName) {
+  if ((await blob.slice(0, 5).text()) !== "%PDF-") {
+    const err = new Error(NOT_PDF);
+    err.notPdf = true;
+    throw err;
+  }
+  saveBlob(blob, fileName);
+}
+
 async function pdfError(err, fallback) {
+  if (err.notPdf) return err.message;
   if (!api.defaults.baseURL) return "The test API address (VITE_API_BASE_URL) isn't set for this build.";
   if (err.response?.data instanceof Blob) {
     try {
@@ -61,7 +74,7 @@ export async function downloadApplicationPdf({ accountType, hasAadhaar }) {
       params: { accountType, aadhaar: hasAadhaar ? "yes" : "no" },
       responseType: "blob",
     });
-    saveBlob(data, `TEST_${accountType}_${DEMO.identity.pan}.pdf`);
+    await savePdf(data, `TEST_${accountType}_${DEMO.identity.pan}.pdf`);
   } catch (err) {
     throw new Error(await pdfError(err, "The application PDF couldn't be generated."));
   }
@@ -71,7 +84,7 @@ export async function downloadApplicationPdf({ accountType, hasAadhaar }) {
 export async function downloadIpvReport(payload) {
   try {
     const { data } = await api.post("/demo/ipv-report", payload, { responseType: "blob" });
-    saveBlob(data, `IPV_TEST_${DEMO.identity.pan}.pdf`);
+    await savePdf(data, `IPV_TEST_${DEMO.identity.pan}.pdf`);
   } catch (err) {
     throw new Error(await pdfError(err, "The IPV report couldn't be generated."));
   }
