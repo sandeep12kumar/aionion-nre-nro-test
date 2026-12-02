@@ -128,15 +128,7 @@ export default function IpvStep() {
               readOnly
               helperText="The video IPV link is sent here. Use the email the client will verify for the account."
             />
-            <Input
-              label="IPV RM's email address (optional)"
-              type="email"
-              value=""
-              readOnly
-              placeholder="Leave empty to do the video IPV yourself"
-              helperText="When another RM does the video call, enter their email: they get the call link by email, and you continue here once the IPV is completed."
-            />
-            <LiveNote>the link is emailed to the client (and to the IPV RM, if one is entered). Here it's shown on the next screen instead.</LiveNote>
+            <LiveNote>the link is emailed to the client. Here it's shown on the next screen instead.</LiveNote>
             <div className="flex flex-col-reverse gap-3 border-t border-slate-100 pt-6 sm:flex-row sm:items-center sm:justify-between">
               <button type="button" className="text-sm font-semibold text-slate-500 hover:text-slate-700"
                 onClick={() => { update({ status: "skipped" }); navigate("/account-type"); }}>
